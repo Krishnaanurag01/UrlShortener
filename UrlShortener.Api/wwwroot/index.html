@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snip • URL shortener</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182f31;--red:#df482c;--muted:#596968}
+body{margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;background:#fff9ef;position:relative;min-height:100svh;isolation:isolate}
+header,.brand,button,.entry,.output,.options,.options label{display:flex;align-items:center}
+header{justify-content:space-between;margin:auto;width:min(88%,1180px);padding:30px 0}
+.brand{font-size:31px;letter-spacing:-1.7px;font-weight:800;gap:8px}
+svg{flex:none}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:none;background:none;gap:9px;justify-content:center;font-weight:600;border-radius:12px;padding:10px;font-size:15px}
+button:hover{background:#1c312d0a}
+main{text-align:center;width:min(92%,800px);margin:auto;padding:clamp(48px,11vh,140px) 0 max(200px,29vh)}
+h1{margin:0;font-size:clamp(44px,7.2vw,92px);line-height:1.08;letter-spacing:-.065em}
+em{font-family:Georgia,serif;color:var(--red);font-weight:normal;position:relative;letter-spacing:-.055em}
+em svg{position:absolute;width:96%;bottom:-7%;left:2%}
+p{color:var(--muted);margin:20px 0 36px;font-size:18px}
+.panel{background:white;border:1px solid #e4dfd5;padding:20px 20px 14px;border-radius:24px;box-shadow:0 14px 40px #5539170f,0 3px 5px #55391708;text-align:left}
+form,.entry,.output{gap:12px}
+form{display:flex}
+.entry{border:1.5px solid #d9ddda;border-radius:13px;flex:1;padding:0 17px;color:#687674;min-width:0}
+.entry:focus-within{border-color:#237867;box-shadow:0 0 0 3px #2378671c}
+input{background:none;border:0;outline:none;min-width:0;width:100%;height:60px;color:var(--ink)}
+.primary{background:var(--red);color:white;padding:0 24px;font-size:16px;min-height:52px}
+.primary:hover{background:#c4371d}
+button:disabled{opacity:.65;cursor:wait}
+.options{margin:13px 4px 0;gap:6px;font-size:14px;color:var(--muted)}
+.options label{gap:7px}
+select{background:white;border:0;font-weight:600;padding:5px;color:var(--ink)}
+.output{border-top:1px solid #e5e8e4;margin-top:14px;padding:17px 2px 5px}
+.output div{flex:1;min-width:0}
+small{display:block;color:var(--muted)}
+a{font-size:20px;color:#146858;overflow-wrap:anywhere;font-weight:600}
+#copy{background:#19433e;color:white;padding:12px 16px}
+#copy:hover{background:#265c56}
+#message{color:#ad341c;font-size:14px;overflow-wrap:anywhere}
+#message:not(:empty){margin:12px 4px 4px}
+[hidden]{display:none}
+.land{position:absolute;bottom:0;left:0;width:100%;height:clamp(210px,35vh,460px);z-index:-1;pointer-events:none;overflow:hidden}
+.land svg{width:100%;height:100%}
+dialog{border:0;border-radius:20px;color:inherit;width:min(90%,440px);padding:28px}
+dialog::backdrop{background:#13282570}
+dialog h2{margin:0}
+dialog p,dialog li{font-size:16px;margin:12px 0}
+dialog ol{padding-left:22px}
+@media(max-width:640px){
+header{padding:18px 0}.brand{font-size:26px}header button{font-size:14px;padding:6px}
+main{padding-top:9vh}h1{font-size:clamp(37px,9.8vw,60px)}p{font-size:16px;margin:20px 14px 27px}
+form{flex-direction:column}.entry{flex:auto}.panel{padding:14px;border-radius:19px}
+input{height:54px}.options{margin-top:10px}.land{height:26vh}.land svg{width:155%;margin-left:-26%}
+.output{flex-wrap:wrap}.output div{flex-basis:100%}#copy{width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="#df482c" stroke-width="5" stroke-linecap="round"><g transform="rotate(-43 20 20)"><path d="M17 12H11a8 8 0 0 0 0 16h6M23 12h6a8 8 0 0 1 0 16h-6M13 20h14"/></g></svg>Snip</div>
+<button id="help"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="8.6"/><path d="M7.4 7.7a2.6 2.6 0 1 1 4 2.2Q10 10.6 10 12M10 13.6v1.7"/></svg>How it works</button>
+</header>
+<main>
+<h1>Shorten your <em>link.<svg viewBox="0 0 170 15" fill="none"><path d="M3 12Q69 -2 167 7Q75 5 3 14" fill="#f69963" stroke="#f69963" stroke-linejoin="round" stroke-width="2"/></svg></em></h1>
+<p>Turn a long URL into a short link you can share.</p>
+<section class="panel" aria-label="Link shortener">
+<form id="shorten" novalidate>
+<label class="entry">
+<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg>
+<input id="url" aria-label="Long URL" type="url" placeholder="Paste your long URL here" autocomplete="off" spellcheck="false" required>
+</label>
+<button class="primary" id="submit"><span>Shorten link</span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</form>
+<div class="options"><label for="expiry"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>Expires</label>
+<select id="expiry"><option value="0">Never</option><option value="1">In 1 hour</option><option value="24">In 1 day</option><option value="168">In 7 days</option><option value="720">In 30 days</option></select></div>
+<div id="result" class="output" hidden>
+<div aria-live="polite"><small>Your short link</small><a id="link" target="_blank" rel="noopener noreferrer"></a></div>
+<button id="copy"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4 13H3q-1 0-1-2V4q0-2 2-2h7q2 0 2 2v1"/></svg><span aria-live="polite">Copy link</span></button>
+</div>
+<div id="message" role="alert"></div>
+</section>
+</main>
+<dialog id="guide"><h2>How it works</h2><ol><li>Paste a URL beginning with http:// or https://.</li><li>Choose when the link should expire, or leave it set to Never.</li><li>Select <b>Shorten link</b>, then copy the result.</li></ol><p>A link starting with localhost only works on the machine running Snip.</p><button class="primary" id="close">Got it</button></dialog>
+<div class="land" aria-hidden="true">
+<svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+<defs><path id="pine" d="M0 0l-10 32 5-2-11 24 7-3-12 24 8-3-13 23 23-4v11h6V91l23 4-13-23 8 3-12-24 7 3-11-24 5 2Z"/></defs>
+<circle cx="1060" cy="135" r="77" fill="#ffad68"/>
+<path fill="#ffdfa9" d="M0 25Q150 16 344 130T714 153Q800 90 955 140T1190 91Q1340 0 1440 42V320H0"/>
+<path fill="#edb18a" d="M0 71Q180 75 335 160T668 180Q819 112 947 181Q1060 215 1219 127T1440 92V320H0"/>
+<path fill="#94b5a4" d="M0 58Q120 38 308 145T617 223Q723 175 843 202T1084 195Q1280 95 1440 114V320H0"/>
+<path fill="#50958a" d="M0 110Q146 108 348 211T757 244Q900 225 1022 242Q1105 221 1220 164T1440 118V320H0"/>
+<path fill="#266964" d="M0 153Q170 126 382 247T870 285Q1052 280 1214 202T1440 157V320H0"/>
+<path fill="#163f40" d="M0 174Q113 190 256 254T599 320H0M1440 190Q1325 194 1188 268T898 320H1440"/>
+<g fill="#163f40" id="forest"></g>
+<path d="M260 46q10-1 16 7 3-10 14-12m19 36q7 0 12 5 2-7 11-9m805-47q7 0 10 5 4-7 11-8" fill="none" stroke="#244749" stroke-width="3" stroke-linecap="round"/>
+</svg></div>
+<script>
+const $ = id => document.getElementById(id);
+for (let i=0; i<88; i++){
+  const x=i%44*9, size=(1-x/455)*(.32+.76*Math.sin(i*43)**2);
+  const tree=document.createElementNS('http://www.w3.org/2000/svg','use');
+  tree.setAttribute('href','#pine');
+  tree.setAttribute('transform','translate('+(i<44?x:1440-x)+' '+(211+x*.305-90*size)+') scale('+size+')');
+  $('forest').append(tree);
+}
+$('help').onclick=()=>$('guide').showModal();
+$('close').onclick=()=>$('guide').close();
+const url=$('url'), expiry=$('expiry'), submit=$('submit'), link=$('link');
+let timer;
+function resetResult(){
+  $('result').hidden=true;
+  $('message').textContent='';
+  clearTimeout(timer);
+  $('copy').lastElementChild.textContent='Copy link';
+}
+url.oninput=expiry.onchange=resetResult;
+function validUrl(value){
+  try {return /^https?:\/\//i.test(value) && !!new URL(value).hostname}
+  catch {return false}
+}
+$('shorten').onsubmit=async event=>{
+  event.preventDefault();
+  if(submit.disabled)return;
+  resetResult();
+  const originalUrl=url.value.trim();
+  if(!validUrl(originalUrl)||originalUrl.length>2048){
+    $('message').textContent='Enter a valid http:// or https:// URL of up to 2,048 characters.';
+    return url.focus();
+  }
+  if(location.protocol==='file:'){
+    $('message').textContent='Open this page through the URL Shortener API or gateway to create links.';
+    return;
+  }
+  const hours=Number(expiry.value);
+  const expiresAt=hours?new Date(Date.now()+hours*3600000).toISOString():null;
+  submit.disabled=expiry.disabled=url.disabled=true;
+  submit.firstElementChild.textContent='Shortening…';
+  try{
+    const response=await fetch('/api/urls',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({originalUrl,expiresAt})
+    });
+    const data=await response.json().catch(()=>null);
+    if(!response.ok){
+      $('message').textContent=response.status===400?
+        data?.message||data?.title||'Check your URL and expiry.':
+        'The server returned '+response.status+'. Check that the API is running.';
+      return;
+    }
+    if(typeof data?.shortUrl!=='string'||!validUrl(data.shortUrl)){
+      $('message').textContent='The API response is missing a valid shortUrl.';
+      return;
+    }
+    link.href=link.textContent=data.shortUrl;
+    $('result').hidden=false;
+  }catch{
+    $('message').textContent='Could not reach the API. Check your connection and gateway.';
+  }finally{
+    submit.disabled=expiry.disabled=url.disabled=false;
+    submit.firstElementChild.textContent='Shorten link';
+    if(!$('result').hidden)$('copy').focus();
+  }
+};
+$('copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(link.textContent);
+    $('copy').lastElementChild.textContent='Copied!';
+    clearTimeout(timer);
+    timer=setTimeout(()=>$('copy').lastElementChild.textContent='Copy link',2000);
+  }catch{
+    getSelection().selectAllChildren(link);
+    $('message').textContent='The link is selected. Use your device’s Copy command.';
+  }
+};
+</script>
+</body>
+</html>

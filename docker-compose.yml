@@ -1,0 +1,170 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: url-shortener-sqlserver
+
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${SQL_PASSWORD}"
+      MSSQL_PID: "Developer"
+
+    ports:
+      - "127.0.0.1:1433:1433"
+
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >
+          /opt/mssql-tools18/bin/sqlcmd
+          -S localhost
+          -U sa
+          -P "$$MSSQL_SA_PASSWORD"
+          -C
+          -Q "SELECT 1" || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  api1:
+    build:
+      context: .
+      dockerfile: UrlShortener.Api/Dockerfile
+
+    image: url-shortener-api:v1
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+      InstanceId: "API-1"
+      ConnectionStrings__SqlServer: "Server=sqlserver,1433;Database=UrlShortenerDb;User Id=${SQL_USER};Password=${SQL_PASSWORD};TrustServerCertificate=True;"
+      ConnectionStrings__Redis: "redis:6379"
+      UrlShortener__BaseUrl: "http://localhost:5000"
+      RabbitMq__HostName: "rabbitmq"
+      RabbitMq__Port: "5672"
+      RabbitMq__UserName: "${RABBITMQ_USER}"
+      RabbitMq__Password: "${RABBITMQ_PASSWORD}"
+
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  api2:
+    image: url-shortener-api:v1
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+      InstanceId: "API-2"
+      ConnectionStrings__SqlServer: "Server=sqlserver,1433;Database=UrlShortenerDb;User Id=${SQL_USER};Password=${SQL_PASSWORD};TrustServerCertificate=True;"
+      ConnectionStrings__Redis: "redis:6379"
+      UrlShortener__BaseUrl: "http://localhost:5000"
+      RabbitMq__HostName: "rabbitmq"
+      RabbitMq__Port: "5672"
+      RabbitMq__UserName: "${RABBITMQ_USER}"
+      RabbitMq__Password: "${RABBITMQ_PASSWORD}"
+
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  api3:
+    image: url-shortener-api:v1
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+      InstanceId: "API-3"
+      ConnectionStrings__SqlServer: "Server=sqlserver,1433;Database=UrlShortenerDb;User Id=${SQL_USER};Password=${SQL_PASSWORD};TrustServerCertificate=True;"
+      ConnectionStrings__Redis: "redis:6379"
+      UrlShortener__BaseUrl: "http://localhost:5000"
+      RabbitMq__HostName: "rabbitmq"
+      RabbitMq__Port: "5672"
+      RabbitMq__UserName: "${RABBITMQ_USER}"
+      RabbitMq__Password: "${RABBITMQ_PASSWORD}"
+
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  gateway:
+    build:
+      context: ./UrlShortener.Gateway
+      dockerfile: Dockerfile
+
+    image: url-shortener-gateway:v1
+
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080"
+
+    ports:
+      - "5000:8080"
+
+    depends_on:
+      - api1
+      - api2
+      - api3
+
+  redis:
+    image: redis:7
+    container_name: url-shortener-redis
+    ports:
+      - "127.0.0.1:6379:6379"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: url-shortener-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: "${RABBITMQ_USER}"
+      RABBITMQ_DEFAULT_PASS: "${RABBITMQ_PASSWORD}"
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  analytics-worker:
+    build:
+      context: .
+      dockerfile: UrlShortener.Analytics.Worker/Dockerfile
+
+    image: url-shortener-analytics:v1
+
+    environment:
+      DOTNET_ENVIRONMENT: Development
+
+      ConnectionStrings__AnalyticsDb: "Server=sqlserver,1433;Database=AnalyticsDb;User Id=${SQL_USER};Password=${SQL_PASSWORD};TrustServerCertificate=True;"
+
+      RabbitMq__HostName: "rabbitmq"
+      RabbitMq__Port: "5672"
+      RabbitMq__UserName: "${RABBITMQ_USER}"
+      RabbitMq__Password: "${RABBITMQ_PASSWORD}"
+
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      sqlserver:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+volumes:
+  sqlserver-data:
+  rabbitmq-data:  

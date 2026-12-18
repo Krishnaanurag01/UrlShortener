@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35707.178
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlShortener.Infrastructure", "UrlShortener.Infrastructure\UrlShortener.Infrastructure.csproj", "{FADF6E2F-3490-48BD-A50E-5C140684B16D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlShortener.Application", "UrlShortener.Application\UrlShortener.Application.csproj", "{F884875A-D758-4A6F-9AF0-3C59E6F5A18E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlShortener.Domain", "UrlShortener.Domain\UrlShortener.Domain.csproj", "{2053448A-888B-4388-8E99-4F10241DA154}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{97D8E1E1-F0C3-4BDF-9296-E2E316162397}"
+	ProjectSection(SolutionItems) = preProject
+		.dockerignore = .dockerignore
+		docker-compose.yml = docker-compose.yml
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlShortener.Gateway", "UrlShortener.Gateway\UrlShortener.Gateway.csproj", "{2271C0EA-FA04-4067-9D53-95E65EE41772}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlShortener.Api", "UrlShortener.Api\UrlShortener.Api.csproj", "{5B784A29-8CAD-4F21-A613-BBEE8EEEF803}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlShortener.Contracts", "UrlShortener.Contracts\UrlShortener.Contracts.csproj", "{E724B2C0-EBAE-43DB-953E-09AB21AA245C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlShortener.Analytics.Worker", "UrlShortener.Analytics.Worker\UrlShortener.Analytics.Worker.csproj", "{9666162F-F57A-4322-A75E-F5C80226BC88}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FADF6E2F-3490-48BD-A50E-5C140684B16D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FADF6E2F-3490-48BD-A50E-5C140684B16D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FADF6E2F-3490-48BD-A50E-5C140684B16D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FADF6E2F-3490-48BD-A50E-5C140684B16D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F884875A-D758-4A6F-9AF0-3C59E6F5A18E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F884875A-D758-4A6F-9AF0-3C59E6F5A18E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F884875A-D758-4A6F-9AF0-3C59E6F5A18E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F884875A-D758-4A6F-9AF0-3C59E6F5A18E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2053448A-888B-4388-8E99-4F10241DA154}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2053448A-888B-4388-8E99-4F10241DA154}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2053448A-888B-4388-8E99-4F10241DA154}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2053448A-888B-4388-8E99-4F10241DA154}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2271C0EA-FA04-4067-9D53-95E65EE41772}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2271C0EA-FA04-4067-9D53-95E65EE41772}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2271C0EA-FA04-4067-9D53-95E65EE41772}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2271C0EA-FA04-4067-9D53-95E65EE41772}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5B784A29-8CAD-4F21-A613-BBEE8EEEF803}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B784A29-8CAD-4F21-A613-BBEE8EEEF803}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B784A29-8CAD-4F21-A613-BBEE8EEEF803}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B784A29-8CAD-4F21-A613-BBEE8EEEF803}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E724B2C0-EBAE-43DB-953E-09AB21AA245C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E724B2C0-EBAE-43DB-953E-09AB21AA245C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E724B2C0-EBAE-43DB-953E-09AB21AA245C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E724B2C0-EBAE-43DB-953E-09AB21AA245C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9666162F-F57A-4322-A75E-F5C80226BC88}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9666162F-F57A-4322-A75E-F5C80226BC88}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9666162F-F57A-4322-A75E-F5C80226BC88}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9666162F-F57A-4322-A75E-F5C80226BC88}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
